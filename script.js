@@ -657,45 +657,45 @@
       }
 
       /* ==================== TESTIMONIALS (carousel) ==================== */
-      function renderTestimonials() {
-        const T = DATA.testimonials;
-        const track = $("#carouselTrack"), dots = $("#carouselDots");
-        track.innerHTML = T.map((t, i) => `
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${T.length}">
-            <figure class="testimonial glass">
-              <i class="fa-solid fa-quote-left quote-icon" aria-hidden="true"></i>
-              <blockquote>“${esc(t.quote)}”</blockquote>
-              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <figcaption class="t-person"><span class="t-avatar" aria-hidden="true">${esc(t.name.replace(/^Dr\.\s*/, "").split(" ").map((w) => w[0]).slice(0, 2).join(""))}</span><span><strong>${esc(t.name)}</strong><span>${esc(t.role)}</span></span></figcaption>
-            </figure>
-          </div>`).join("");
-        dots.innerHTML = T.map((_, i) => `<button class="dot" type="button" aria-label="Show testimonial ${i + 1}"></button>`).join("");
-        const slides = $$(".slide", track), dotBtns = $$(".dot", dots);
-        let idx = 0, timer = null;
-        const go = (n) => {
-          idx = (n + T.length) % T.length;
-          track.style.transform = `translateX(-${idx * 100}%)`;
-          slides.forEach((s, k) => { s.setAttribute("aria-hidden", String(k !== idx)); s.inert = k !== idx; });
-          dotBtns.forEach((d, k) => d.setAttribute("aria-current", String(k === idx)));
-        };
-        const stop = () => { clearInterval(timer); timer = null; };
-        const play = () => { if (reduceMotion) return; stop(); timer = setInterval(() => go(idx + 1), 5500); };
-        $("#prevSlide").addEventListener("click", () => { go(idx - 1); play(); });
-        $("#nextSlide").addEventListener("click", () => { go(idx + 1); play(); });
-        dotBtns.forEach((d, k) => d.addEventListener("click", () => { go(k); play(); }));
-        const car = $("#carousel");
-        car.addEventListener("mouseenter", stop); car.addEventListener("mouseleave", play);
-        car.addEventListener("focusin", stop); car.addEventListener("focusout", play);
-        car.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(idx - 1); if (e.key === "ArrowRight") go(idx + 1); });
-        document.addEventListener("visibilitychange", () => (document.hidden ? stop() : play()));
-        // Swipe support (touch + mouse drag)
-        const vp = $(".carousel-viewport", car);
-        let x0 = null;
-        vp.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
-        vp.addEventListener("pointerup", (e) => { if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 45) { go(idx + (dx < 0 ? 1 : -1)); play(); } x0 = null; });
-        vp.addEventListener("pointercancel", () => { x0 = null; });
-        go(0); play();
-      }
+      // function renderTestimonials() {
+      //   const T = DATA.testimonials;
+      //   const track = $("#carouselTrack"), dots = $("#carouselDots");
+      //   track.innerHTML = T.map((t, i) => `
+      //     <div class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${T.length}">
+      //       <figure class="testimonial glass">
+      //         <i class="fa-solid fa-quote-left quote-icon" aria-hidden="true"></i>
+      //         <blockquote>“${esc(t.quote)}”</blockquote>
+      //         <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+      //         <figcaption class="t-person"><span class="t-avatar" aria-hidden="true">${esc(t.name.replace(/^Dr\.\s*/, "").split(" ").map((w) => w[0]).slice(0, 2).join(""))}</span><span><strong>${esc(t.name)}</strong><span>${esc(t.role)}</span></span></figcaption>
+      //       </figure>
+      //     </div>`).join("");
+      //   dots.innerHTML = T.map((_, i) => `<button class="dot" type="button" aria-label="Show testimonial ${i + 1}"></button>`).join("");
+      //   const slides = $$(".slide", track), dotBtns = $$(".dot", dots);
+      //   let idx = 0, timer = null;
+      //   const go = (n) => {
+      //     idx = (n + T.length) % T.length;
+      //     track.style.transform = `translateX(-${idx * 100}%)`;
+      //     slides.forEach((s, k) => { s.setAttribute("aria-hidden", String(k !== idx)); s.inert = k !== idx; });
+      //     dotBtns.forEach((d, k) => d.setAttribute("aria-current", String(k === idx)));
+      //   };
+      //   const stop = () => { clearInterval(timer); timer = null; };
+      //   const play = () => { if (reduceMotion) return; stop(); timer = setInterval(() => go(idx + 1), 5500); };
+      //   $("#prevSlide").addEventListener("click", () => { go(idx - 1); play(); });
+      //   $("#nextSlide").addEventListener("click", () => { go(idx + 1); play(); });
+      //   dotBtns.forEach((d, k) => d.addEventListener("click", () => { go(k); play(); }));
+      //   const car = $("#carousel");
+      //   car.addEventListener("mouseenter", stop); car.addEventListener("mouseleave", play);
+      //   car.addEventListener("focusin", stop); car.addEventListener("focusout", play);
+      //   car.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(idx - 1); if (e.key === "ArrowRight") go(idx + 1); });
+      //   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : play()));
+      //   // Swipe support (touch + mouse drag)
+      //   const vp = $(".carousel-viewport", car);
+      //   let x0 = null;
+      //   vp.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+      //   vp.addEventListener("pointerup", (e) => { if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 45) { go(idx + (dx < 0 ? 1 : -1)); play(); } x0 = null; });
+      //   vp.addEventListener("pointercancel", () => { x0 = null; });
+      //   go(0); play();
+      // }
 
       /* ==================== SERVICES, INTERESTS, JOURNEY, GOALS ==================== */
       function renderServices() {
@@ -1069,7 +1069,7 @@
 
       function init() {
         renderNav(); renderHero(); renderAbout(); renderSkills(); renderEducation(); renderExperience();
-        renderProjects(); renderCerts(); renderAchievements(); renderCoding(); renderTestimonials();
+        renderProjects(); renderCerts(); renderAchievements(); renderCoding(); //renderTestimonials();
         renderServices(); renderInterests(); renderJourney(); renderGoals(); setupCV(); renderFAQ(); renderContact();
         setupTheme(); setupNav(); setupCursor(); setupParticles(); setupPalette();
         observeReveals(); observeCounters(); bindInteractions();
