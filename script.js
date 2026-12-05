@@ -171,12 +171,12 @@
           stats: [{ label: "Rating", value: "1,312" }, { label: "Solved", value: "180" }, { label: "Rank", value: "Pupil" }],
           badges: ["Max 1,348", "40+ rated contests", "Div. 3 regular"], breakdown: { Easy: 110, Medium: 60, Hard: 10 } },
       ],
-      testimonials: [
-        { name: "Dr. Farhana Rahman", role: "Course Teacher, Software Engineering, DIU", quote: "Shakil consistently goes beyond the assignment. His algorithms project was so clear that I now use it to explain graph search to new students." },
-        { name: "Tanvir Ahmed", role: "Lead Developer, PixelForge Studio", quote: "He picks things up incredibly fast and writes clean, well-structured React. He took ownership of our dashboard performance and delivered real results." },
-        { name: "Nusrat Jahan", role: "Founder, Kantha & Co. (freelance client)", quote: "Our new website looks beautiful on every phone and was delivered ahead of schedule. Shakil explained everything patiently — highly recommended." },
-        { name: "Rafiul Islam", role: "Teammate, DIU Hackathon 2026", quote: "Calm under pressure and always the one who makes the demo actually work. Shakil is the teammate you want at 3 a.m. before a deadline." },
-      ],
+      // testimonials: [
+      //   { name: "Dr. Farhana Rahman", role: "Course Teacher, Software Engineering, DIU", quote: "Shakil consistently goes beyond the assignment. His algorithms project was so clear that I now use it to explain graph search to new students." },
+      //   { name: "Tanvir Ahmed", role: "Lead Developer, PixelForge Studio", quote: "He picks things up incredibly fast and writes clean, well-structured React. He took ownership of our dashboard performance and delivered real results." },
+      //   { name: "Nusrat Jahan", role: "Founder, Kantha & Co. (freelance client)", quote: "Our new website looks beautiful on every phone and was delivered ahead of schedule. Shakil explained everything patiently — highly recommended." },
+      //   { name: "Rafiul Islam", role: "Teammate, DIU Hackathon 2026", quote: "Calm under pressure and always the one who makes the demo actually work. Shakil is the teammate you want at 3 a.m. before a deadline." },
+      // ],
       services: [
         { title: "Web Development", icon: "fa-solid fa-code", desc: "Fast, modern websites and web apps built with React, Next.js and Node.js." },
         { title: "Frontend & UI", icon: "fa-solid fa-pen-ruler", desc: "Pixel-perfect, accessible interfaces translated from Figma with delightful motion." },
